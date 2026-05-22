@@ -15,7 +15,7 @@ if not obsidianPath:
 try:
   chdir(obsidianPath)
   system(f'git add . && git commit -m "{timeStamp}" && git pull --rebase && git push')
-  print('\033[32mChanges commited.\033[0m')
+  print('\033[32mChanges committed.\033[0m')
 except Exception as error:
   print(error)
   sys.exit(1)
