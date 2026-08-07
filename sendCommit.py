@@ -1,5 +1,6 @@
 from datetime import datetime
-from os import system, chdir, getenv
+from os import chdir, getenv
+from subprocess import run
 import sys
 from dotenv import load_dotenv
 
@@ -14,7 +15,10 @@ if not obsidianPath:
 
 try:
   chdir(obsidianPath)
-  system(f'git add . && git commit -m "{timeStamp}" && git pull --rebase && git push')
+  run(["git", "add", "."], check=True)
+  run(["git", "commit", "-m", timeStamp], check=True)
+  run(["git", "pull", "--rebase"], check=True)
+  run(["git", "push"], check=True)
   print('\033[32mChanges committed.\033[0m')
 except Exception as error:
   print(error)
